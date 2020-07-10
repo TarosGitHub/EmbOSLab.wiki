@@ -43,7 +43,7 @@ $ docker run -d -p <ポート番号>:22 -v <ホスト側ディレクトリ>:<ゲ
 $ docker run -d -p 2222:22 -v C:/workspace/ubuntuh8_share/h8os:/home/h8os --name ubuntuh8 ubuntu_for_h8
 ```
 
-# VSCodeでSSH接続する
+## VSCodeでSSH接続する
 
 [ここを参照](https://blog.masahiko.info/entry/2019/06/15/202003)
 
@@ -66,7 +66,7 @@ Host localhost
 $ ssh <ユーザー名>@localhost -p <ポート番号>
 ```
 
-# 参考
+## 参考
 - [Dockerize an SSH service](https://docs.docker.com/engine/examples/running_ssh_service/)
 - [『一般ユーザーでssh接続できるDocker環境』をDockerファイルで作成する](https://qiita.com/nishina555/items/52aef60cfb82fb794b18)
 - [DockerでUbuntu + C言語の環境構築(Linuxプログラミング用)](https://qiita.com/Yorinton/items/ebe04c2bad507a03ace5)
