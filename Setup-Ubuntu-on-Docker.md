@@ -1,4 +1,4 @@
-# Ubuntu立ち上げ
+# Ubuntu(SSH, sudo, vim, gitなど)のDockerイメージ立ち上げ
 
 以下の`Dockerfile`を作成する。
 
