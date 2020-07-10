@@ -1,4 +1,6 @@
-# binutilsのインストール
+# H8用のgcc, binutilsのインストール
+
+## binutilsのインストール
 
 ```
 # tar xvzf binutils-2.19.1.tar.gz (※1)
@@ -19,7 +21,7 @@ h8300-elf-addr2line  h8300-elf-as       h8300-elf-gprof  h8300-elf-nm       h830
 h8300-elf-ar         h8300-elf-c++filt  h8300-elf-ld     h8300-elf-objcopy  h8300-elf-ranlib   h8300-elf-size     h8300-elf-strip
 ```
 
-# gccのインストール
+## gccのインストール
 
 ```
 # tar xvzf gcc-3.4.6.tar.gz (※1)
@@ -39,7 +41,7 @@ $ ls /usr/local/bin
 h8300-elf-cpp  h8300-elf-gcc-3.4.6  h8300-elf-gcov   h8300-elf-gcc  h8300-elf-gccbug
 ```
 
-## トラブルシューティング1
+### トラブルシューティング1
 
 ```
 /usr/include/x86_64-linux-gnu/bits/fcntl2.h:50:4: error: call to '__open_missing_mode' declared with attribute error: open with O_CREAT or O_TMPFILE in second argument needs 3 arguments
@@ -60,7 +62,7 @@ redir_handle = open (redir, O_WRONLY | O_TRUNC | O_CREAT, 0755);
 ```
 と修正する(第4引数を追加)。
 
-## トラブルシューティング2
+### トラブルシューティング2
 
 ```
 ./libgcc2.c: In function `__muldi3':
@@ -115,21 +117,21 @@ redir_handle = open (redir, O_WRONLY | O_TRUNC | O_CREAT, 0755);
 # patch gcc-3.4.6/gcc/config/h8300/h8300.c < ./gcc-3.4.6-h8300.patch
 ```
 
-# dockerの使い方
+## dockerの使い方
 
-## dockerコンテナに入る
+### dockerコンテナに入る
 
 ```
 $ winpty docker exec -it <コンテナ名> bin/bash
 ```
 
-## dockerコンテナから出る
+### dockerコンテナから出る
 
 ```
 # exit
 ```
 
-## dockerコンテナ間(ホスト-ターゲット)でファイルコピー
+### dockerコンテナ間(ホスト-ターゲット)でファイルコピー
 
 ```
 $ docker container cp [<コンテナ名>:]<src> [<コンテナ名>:]<dst>
@@ -141,7 +143,7 @@ $ docker container cp ./hoge.txt con:/tmp/
 $ docker container cp con:/home/foo/hoge.txt ./
 ```
 
-# 参考
+## 参考
 - [DockerでUbuntuイメージを利用する](https://weblabo.oscasierra.net/docker-ubuntu1604/)
 - [トラブルシューティング docker exec 'winpty'](https://qiita.com/yamazaki/items/b5881f4ec13aa249d39b)
 - [トラブルシューティング docker exec '/bin/bash'](https://www.mk-tool.work/entry/2018/07/13/133313)
